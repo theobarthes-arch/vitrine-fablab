@@ -1,0 +1,120 @@
+---
+layout: base
+---
+{% assign stades = "Idée,PoC,Pilote,Déployé" | split: "," %}
+{% assign stade_actuel = 0 %}
+{% for s in stades %}{% if s == page.stade %}{% assign stade_actuel = forloop.index %}{% endif %}{% endfor %}
+
+<div class="visuel">
+  {% if page.photo and page.photo != "" %}
+  <img src="{{ page.photo | relative_url }}" alt="{{ page.titre }}">
+  {% else %}
+  <svg width="96" height="96" viewBox="0 0 48 48" fill="none" stroke="#6B6B66" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><circle cx="38" cy="10" r="6"/><circle cx="10" cy="38" r="6"/><circle cx="38" cy="38" r="6"/><path d="M14 14l6 6M34 14l-6 6M14 34l6-6M34 34l-6-6"/><rect x="19" y="19" width="10" height="10" rx="2"/></svg>
+  <span>Photo à venir</span>
+  {% endif %}
+</div>
+
+<main class="contenu">
+
+  <section class="intro">
+    {% if page.etiquettes %}
+    <div class="etiquettes">
+      {% for e in page.etiquettes %}<span class="etiquette">{{ e }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    <h1>{{ page.titre }}</h1>
+    {% if page.accroche %}<p class="accroche">{{ page.accroche }}</p>{% endif %}
+  </section>
+
+  {% if stade_actuel > 0 %}
+  <section class="carte avancement">
+    <span class="surtitre">AVANCEMENT</span>
+    <ol class="stades">
+      {% for s in stades %}
+      <li class="{% if forloop.index <= stade_actuel %}fait{% endif %}{% if forloop.index == stade_actuel %} actuel{% endif %}"{% if forloop.index == stade_actuel %} aria-current="step"{% endif %}>
+        <span class="barre"></span>
+        <span class="libelle">{{ s }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if page.stade_detail %}<span class="detail">{{ page.stade_detail }}</span>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if page.infos %}
+  <section class="infos">
+    {% for i in page.infos %}
+    <div class="info"><span class="info-libelle">{{ i.libelle }}</span><span class="info-valeur">{{ i.valeur }}</span></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if page.besoin %}
+  <section class="bloc">
+    <h2>Le besoin</h2>
+    {{ page.besoin | markdownify }}
+  </section>
+  {% endif %}
+
+  {% if page.etapes %}
+  <section class="bloc">
+    <h2>Comment ça marche</h2>
+    <ol class="etapes">
+      {% for e in page.etapes %}
+      <li class="etape">
+        <span class="etape-num">{{ forloop.index }}</span>
+        <span class="etape-titre">{{ e.titre }}</span>
+        <span class="etape-texte">{{ e.texte }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if page.solution %}
+  <section class="bloc">
+    <h2>La solution</h2>
+    {{ page.solution | markdownify }}
+  </section>
+  {% endif %}
+
+  {% if page.maquette %}
+  <section class="carte sombre">
+    <h2>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      Ce que montre la maquette
+    </h2>
+    {{ page.maquette | markdownify }}
+  </section>
+  {% endif %}
+
+  {% if page.changements %}
+  <section class="bloc">
+    <h2>Ce qu'il change</h2>
+    <ul class="liste">
+      {% for c in page.changements %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.video or page.contact %}
+  <div class="boutons">
+    {% if page.video and page.video != "" %}
+    <a class="bouton principal" href="{{ page.video }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+      Voir la vidéo
+    </a>
+    {% endif %}
+    {% if page.contact and page.contact != "" %}
+    <a class="bouton secondaire" href="{{ page.contact }}">Contacter l'équipe projet</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</main>
+
+<footer class="pied">
+  <span>Fiche n°{{ page.numero }}{% if page.mise_a_jour %} · mise à jour le {{ page.mise_a_jour | date: "%d/%m/%Y" }}{% endif %}</span>
+  <span>Vous avez scanné le tag de la vitrine Innovation du fablab.</span>
+  <a href="{{ '/' | relative_url }}">Voir tous les projets de la vitrine</a>
+</footer>
