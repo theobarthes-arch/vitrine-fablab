@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<main class="contenu">
+  <section class="intro">
+    <h1>Les projets de la vitrine</h1>
+    <p class="accroche">Chaque maquette de la vitrine Innovation du fablab a sa fiche. Approchez votre téléphone de son cartel, ou choisissez un projet ci-dessous.</p>
+  </section>
+
+  {% assign fiches = site.fiches | sort: "numero" %}
+  <ul class="liste-projets">
+    {% for f in fiches %}
+    <li>
+      <a class="projet" href="{{ f.url | relative_url }}">
+        <span class="projet-num">{{ f.numero }}</span>
+        <span class="projet-texte">
+          <span class="projet-titre">{{ f.titre }}</span>
+          {% if f.accroche %}<span class="projet-accroche">{{ f.accroche }}</span>{% endif %}
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</main>
+
+<footer class="pied">
+  <span>Vitrine Innovation · Fablab · Direction Innovation</span>
+</footer>

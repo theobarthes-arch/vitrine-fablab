@@ -1,0 +1,23 @@
+# Réglages du site — à ne modifier que si besoin
+title: Vitrine Innovation
+description: Fiches projets de la vitrine Innovation du fablab
+lang: fr
+baseurl: "/vitrine-fablab"
+
+# Une fiche = un fichier dans le dossier _fiches. Son nom donne l'adresse :
+# _fiches/1.md  ->  /vitrine-fablab/p/1/  (adresse à écrire dans le tag NFC)
+collections:
+  fiches:
+    output: true
+    permalink: /p/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: fiches
+    values:
+      layout: fiche
+
+exclude:
+  - README.md
+  - MODELE_FICHE.md
