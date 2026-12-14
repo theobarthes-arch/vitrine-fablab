@@ -7,7 +7,7 @@ Fiches projets de la vitrine Innovation du fablab, accessibles par tag NFC.
 - Chaque maquette de la vitrine a un tag NFC qui ouvre l'adresse de sa fiche :
   `https://theobarthes-arch.github.io/vitrine-fablab/p/<numéro>/`
 - Chaque fiche est un fichier du dossier [`_fiches`](_fiches) : `1.md` pour le tag n°1, `2.md` pour le tag n°2, etc.
-- Les photos vont dans le dossier [`images`](images).
+- Les photos vont dans le dossier [`images`](images), les vidéos (.mp4, idéalement moins de 25 Mo) dans le dossier [`videos`](videos).
 - Le site se met à jour tout seul environ une minute après chaque modification.
 
 ## Modifier une fiche

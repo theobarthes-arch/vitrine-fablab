@@ -5,6 +5,14 @@ layout: base
 {% assign stade_actuel = 0 %}
 {% for s in stades %}{% if s == page.stade %}{% assign stade_actuel = forloop.index %}{% endif %}{% endfor %}
 
+{% comment %} Vidéo : un fichier du dépôt (/videos/...) est lu dans la page ; un lien externe devient un bouton. {% endcomment %}
+{% assign video_locale = false %}
+{% assign video_externe = false %}
+{% if page.video and page.video != "" %}
+  {% assign debut_video = page.video | slice: 0, 1 %}
+  {% if debut_video == "/" %}{% assign video_locale = true %}{% else %}{% assign video_externe = true %}{% endif %}
+{% endif %}
+
 <div class="visuel">
   {% if page.photo and page.photo != "" %}
   <img src="{{ page.photo | relative_url }}" alt="{{ page.titre }}">
@@ -25,6 +33,18 @@ layout: base
     <h1>{{ page.titre }}</h1>
     {% if page.accroche %}<p class="accroche">{{ page.accroche }}</p>{% endif %}
   </section>
+
+  {% if video_locale %}
+  <section class="bloc">
+    <h2>En vidéo</h2>
+    <div class="video">
+      <video controls playsinline preload="metadata"{% if page.video_affiche and page.video_affiche != "" %} poster="{{ page.video_affiche | relative_url }}"{% endif %}>
+        <source src="{{ page.video | relative_url }}" type="video/mp4">
+        <a href="{{ page.video | relative_url }}">Ouvrir la vidéo</a>
+      </video>
+    </div>
+  </section>
+  {% endif %}
 
   {% if stade_actuel > 0 %}
   <section class="carte avancement">
@@ -97,9 +117,9 @@ layout: base
   </section>
   {% endif %}
 
-  {% if page.video or page.contact %}
+  {% if video_externe or page.contact and page.contact != "" %}
   <div class="boutons">
-    {% if page.video and page.video != "" %}
+    {% if video_externe %}
     <a class="bouton principal" href="{{ page.video }}">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
       Voir la vidéo

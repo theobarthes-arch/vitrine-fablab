@@ -12,8 +12,12 @@ etiquettes: [Robotique, Inspection]
 
 # Photo : déposer l'image dans le dossier images, puis écrire par exemple /images/projet.jpg
 photo:
-# Vidéo et contact : laisser vide pour masquer le bouton
+# Vidéo : déposer le .mp4 dans le dossier videos et écrire par exemple /videos/projet.mp4
+# (lue directement dans la page), ou coller un lien complet YouTube/Stream (bouton). Vide = rien.
 video:
+# Image affichée avant la lecture de la vidéo (facultatif), par exemple /images/projet-video.jpg
+video_affiche:
+# Contact : laisser vide pour masquer le bouton
 contact:
 
 infos:
